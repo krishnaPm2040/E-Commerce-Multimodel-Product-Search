@@ -1,6 +1,4 @@
 # Data and large files - never commit
-data/
-images/
 embeddings/
 models/
 *.npy
