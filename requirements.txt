@@ -1,0 +1,9 @@
+pandas 
+pillow 
+tqdm 
+scikit-learn 
+matplotlib 
+pytest 
+ipykernel
+torch 
+open_clip_torch
