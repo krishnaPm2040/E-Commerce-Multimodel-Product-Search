@@ -32,3 +32,6 @@ CLIP_PRETRAINED = "openai"      # original OpenAI weights = the 'pretrained CLIP
 EMBED_BATCH = 128               # lower to 64 if you run out of memory
 BASE_EMB = EMBED_DIR / "base.npy"         # (n_products, 512) normalised vectors
 BASE_IDS = EMBED_DIR / "base_ids.npy"     # product id of each row of base.npy
+
+# Search (M2.2)
+TOP_K = 10                      # results returned per query

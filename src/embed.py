@@ -7,9 +7,11 @@ The model-specific part (load_clip) is kept apart from the logic (embed_images,
 check_embeddings, ...) so the logic can be unit-tested without downloading CLIP.
 """
 from pathlib import Path
+
 import numpy as np
 import pandas as pd
 from PIL import Image
+
 from src import config
 
 
@@ -27,29 +29,47 @@ def product_ids(captions_csv=config.CAPTIONS_CSV):
     return np.sort(ids.to_numpy())
 
 
-def load_clip(model_name=config.CLIP_MODEL, pretrained=config.CLIP_PRETRAINED, device=None):
-    """Load pretrained CLIP. Returns (encode, device).
+def load_clip_models(model_name=config.CLIP_MODEL, pretrained=config.CLIP_PRETRAINED, device=None):
+    """Load pretrained CLIP once. Returns (encode_image, encode_text, device).
 
-    encode(list of PIL RGB images) -> numpy array (n, 512), NOT yet normalised.
+    encode_image(list of PIL RGB images) -> numpy (n, 512)
+    encode_text(list of strings)         -> numpy (n, 512)
+    Neither is normalised yet; the search code normalises.
     """
+    import contextlib
+
     import open_clip   # imported here so the rest of the file works without torch
     import torch
 
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     model, _, preprocess = open_clip.create_model_and_transforms(model_name, pretrained=pretrained)
+    tokenizer = open_clip.get_tokenizer(model_name)
     model = model.to(device).eval()
 
+    def amp():  # half precision on GPU: faster, less memory
+        return torch.autocast("cuda", dtype=torch.float16) if device == "cuda" else contextlib.nullcontext()
+
     @torch.no_grad()
-    def encode(images):
+    def encode_image(images):
         batch = torch.stack([preprocess(im) for im in images]).to(device)
-        if device == "cuda":
-            with torch.autocast("cuda", dtype=torch.float16):   # faster, less memory
-                feats = model.encode_image(batch)
-        else:
+        with amp():
             feats = model.encode_image(batch)
         return feats.float().cpu().numpy()
 
-    return encode, device
+    @torch.no_grad()
+    def encode_text(texts):
+        tokens = tokenizer(list(texts)).to(device)
+        with amp():
+            feats = model.encode_text(tokens)
+        return feats.float().cpu().numpy()
+
+    return encode_image, encode_text, device
+
+
+def load_clip(model_name=config.CLIP_MODEL, pretrained=config.CLIP_PRETRAINED, device=None):
+    """Image encoder only (used by M2.1). Returns (encode, device)."""
+    encode_image, _, device = load_clip_models(model_name, pretrained, device)
+    return encode_image, device
 
 
 def embed_images(ids, encode, images_dir=config.IMAGES_DIR,
