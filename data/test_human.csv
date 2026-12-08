@@ -1,0 +1,101 @@
+id,query,difficulty,gender,masterCategory,subCategory,articleType,baseColour,season,usage,n_relevant
+h001,black running shoes for men,easy,Men|Unisex,,,Sports Shoes,Black,,,480
+h002,men's blue jeans,easy,Men|Unisex,,,Jeans,Blue|Navy Blue|Turquoise Blue,,,288
+h003,red lipstick,easy,,,,Lipstick,Red,,,46
+h004,women's black handbag,easy,Women|Unisex,,,Handbags,Black,,,347
+h005,white t-shirt men,easy,Men|Unisex,,,Tshirts,White|Off White,,,843
+h006,brown belt for men,easy,Men|Unisex,,,Belts,Brown|Coffee Brown|Mushroom Brown|Tan,,,213
+h007,black sunglasses,easy,,,,Sunglasses,Black,,,392
+h008,silver watch for men,easy,Men|Unisex,,,Watches,Silver|Steel,,,223
+h009,gold earrings,easy,,,,Earrings,Gold,,,94
+h010,navy blue shirt for men,easy,Men|Unisex,,,Shirts,Navy Blue,,,174
+h011,pink top for women,easy,Women|Unisex,,,Tops,Pink|Rose,,,180
+h012,black backpack,easy,,,,Backpacks,Black,,,294
+h013,women's flats,easy,Women|Unisex,,,Flats,,,,500
+h014,red dress,easy,,,,Dresses,Red,,,22
+h015,men's formal shoes black,easy,Men|Unisex,,,Formal Shoes,Black,,,397
+h016,white kurta for men,easy,Men|Unisex,,,Kurtas,White|Off White,,,11
+h017,women's brown wallet,easy,Women|Unisex,,,Wallets,Brown|Coffee Brown|Mushroom Brown|Tan,,,93
+h018,white socks,easy,,,,Socks,White|Off White,,,163
+h019,men's black cap,easy,Men|Unisex,,,Caps,Black,,,76
+h020,grey sweatshirt for men,easy,Men|Unisex,,,Sweatshirts,Grey|Grey Melange|Charcoal,,,56
+h021,black jeans women,easy,Women|Unisex,,,Jeans,Black,,,40
+h022,blue sandals for women,easy,Women|Unisex,,,Sandals,Blue|Navy Blue|Turquoise Blue,,,16
+h023,men's shorts,easy,Men|Unisex,,,Shorts,,,,386
+h024,yellow tshirt,easy,,,,Tshirts,Yellow|Mustard,,,335
+h025,black heels,easy,,,,Heels,Black,,,336
+h026,perfume for women,easy,Women|Unisex,,,Perfume and Body Mist,,,,282
+h027,red nail polish,easy,,,,Nail Polish,Red,,,36
+h028,purple kurti for women,easy,Women|Unisex,,,Kurtis,Purple|Lavender|Mauve,,,11
+h029,black tie for men,easy,Men|Unisex,,,Ties,Black,,,56
+h030,olive t-shirt men,easy,Men|Unisex,,,Tshirts,Olive,,,24
+h031,maroon saree,easy,,,,Sarees,Maroon|Burgundy,,,20
+h032,girls pink top,easy,Girls,,,Tops,Pink|Rose,,,53
+h033,boys blue shirt,easy,Boys,,,Shirts,Blue|Navy Blue|Turquoise Blue,,,17
+h034,women's white bra,easy,Women|Unisex,,,Bra,White|Off White,,,97
+h035,men's black briefs,easy,Men|Unisex,,,Briefs,Black,,,93
+h036,sneakers for men,medium,Men|Unisex,,,Casual Shoes|Sports Shoes,,,,4108
+h037,white sneakers women,medium,Women|Unisex,,,Casual Shoes|Sports Shoes,White|Off White,,,285
+h038,casual black shoes men,medium,Men|Unisex,,,Casual Shoes,Black,,,782
+h039,formal white shirt for office men,medium,Men|Unisex,,,Shirts,White|Off White,,Formal,175
+h040,office bag women brown,medium,Women|Unisex,,,Handbags|Laptop Bag,Brown|Coffee Brown|Mushroom Brown|Tan,,,320
+h041,women's summer dress,medium,Women|Unisex,,,Dresses,,Summer|Spring,,264
+h042,winter jacket for men,medium,Men|Unisex,,,Jackets,,Winter|Fall,,131
+h043,kids t-shirt for summer,medium,Boys|Girls,,,Tshirts,,Summer|Spring,,531
+h044,casual blue shirt for men,medium,Men|Unisex,,,Shirts,Blue|Navy Blue|Turquoise Blue,,Casual|Smart Casual,630
+h045,sports shoes for women,medium,Women|Unisex,,,Sports Shoes,,,,443
+h046,ethnic kurta for women,medium,Women|Unisex,,,Kurtas,,,Ethnic,1754
+h047,black formal trousers men,medium,Men|Unisex,,,Trousers,Black,,Formal,62
+h048,white summer tshirt for women,medium,Women|Unisex,,,Tshirts,White|Off White,Summer|Spring,,130
+h049,black track pants men,medium,Men|Unisex,,,Track Pants,Black,,,78
+h050,black leggings women,medium,Women|Unisex,,,Leggings,Black,,,20
+h051,grey casual shoes,medium,,,,Casual Shoes,Grey|Grey Melange|Charcoal,,,199
+h052,tan sandals,medium,,,,Sandals,Tan,,,17
+h053,black laptop bag,medium,,,,Laptop Bag,Black,,,52
+h054,navy blue sweater for men,medium,Men|Unisex,,,Sweaters,Navy Blue,,,20
+h055,pink flip flops women,medium,Women|Unisex,,,Flip Flops,Pink|Rose,,,42
+h056,white sports shoes men,medium,Men|Unisex,,,Sports Shoes,White|Off White,,,727
+h057,red tshirt for boys,medium,Boys,,,Tshirts,Red,,,78
+h058,men's sports t-shirt,medium,Men|Unisex,,,Tshirts,,,Sports,793
+h059,women's winter sweatshirt,medium,Women|Unisex,,,Sweatshirts,,Winter|Fall,,54
+h060,kurta set for women,medium,Women|Unisex,,,Kurta Sets,,,,90
+h061,silver watch for women,medium,Women|Unisex,,,Watches,Silver|Steel,,,200
+h062,gold watch,medium,,,,Watches,Gold,,,55
+h063,black clutch,medium,,,,Clutches,Black,,,79
+h064,duffel bag for the gym,medium,,,,Duffel Bag,,,,88
+h065,men's blue shorts for summer,medium,Men|Unisex,,,Shorts,Blue|Navy Blue|Turquoise Blue,Summer|Spring,,59
+h066,pink lip gloss,medium,,,,Lip Gloss,Pink|Rose,,,48
+h067,girls summer dress,medium,Girls,,,Dresses,,Summer|Spring,,63
+h068,women's black sandals,medium,Women|Unisex,,,Sandals,Black,,,21
+h069,brown formal shoes for men,medium,Men|Unisex,,,Formal Shoes,Brown|Coffee Brown|Mushroom Brown|Tan,,,236
+h070,white shirt for women,medium,Women|Unisex,,,Shirts,White|Off White,,,43
+h071,shoes for running,hard,,,,Sports Shoes,,,,2036
+h072,something to wear to the gym men,hard,Men|Unisex,,,,,,Sports,3237
+h073,gold jewellery for women,hard,Women|Unisex,Accessories,Jewellery,,Gold,,,235
+h074,winter clothes for kids,hard,Boys|Girls,Apparel,,,,Winter|Fall,,151
+h075,stylish sunglasses for men,hard,Men|Unisex,,,Sunglasses,,,,748
+h076,trainers,hard,,,,Casual Shoes|Sports Shoes,,,,4882
+h077,tee for men,hard,Men|Unisex,,,Tshirts,,,,5316
+h078,pants for men,hard,Men|Unisex,,,Trousers|Track Pants|Jeans,,,,982
+h079,hoodie for women,hard,Women|Unisex,,,Sweatshirts,,,,60
+h080,slippers,hard,,,,Flip Flops,,,,916
+h081,ladies purse,hard,Women|Unisex,,,Handbags|Clutches|Wallets,,,,2530
+h082,wedding outfit for women,hard,Women|Unisex,Apparel,,,,,Ethnic,2838
+h083,kids casual shoes,hard,Boys|Girls,,,Casual Shoes,,,,38
+h084,smart casual shirt,hard,,,,Shirts,,,Smart Casual|Casual,2331
+h085,dark blue jeans,hard,,,,Jeans,Navy Blue,,,48
+h086,blak tshirt for men,hard,Men|Unisex,,,Tshirts,Black,,,868
+h087,womens white shirt,hard,Women|Unisex,,,Shirts,White|Off White,,,43
+h088,mens watches,hard,Men|Unisex,,,Watches,,,,1616
+h089,cool summer outfit for women,hard,Women|Unisex,Apparel,,,,Summer|Spring,,5400
+h090,warm clothes for men winter,hard,Men|Unisex,Apparel,,,,Winter|Fall,,5155
+h091,unisex watch,hard,Unisex,,,Watches,,,,143
+h092,backpack for school,hard,,,,Backpacks,,,,724
+h093,travel bag,hard,,,,Duffel Bag|Backpacks,,,,812
+h094,red heels,hard,,,,Heels,Red,,,60
+h095,grey melange tshirt,hard,,,,Tshirts,Grey Melange|Grey,,,650
+h096,something for her feet,hard,Women|Unisex,Footwear,,,,,,3357
+h097,brown handbag,hard,,,,Handbags,Brown|Coffee Brown|Mushroom Brown|Tan,,,310
+h098,sandals for kids,hard,Boys|Girls,,,Sandals|Flip Flops,,,,73
+h099,beige trousers,hard,,,,Trousers,Beige|Cream,,,66
+h100,orange tshirt,hard,,,,Tshirts,Orange,,,147

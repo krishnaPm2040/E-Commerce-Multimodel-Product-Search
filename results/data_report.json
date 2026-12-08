@@ -1,0 +1,16 @@
+{
+  "rows_in_file": 44446,
+  "names_fixed": 22,
+  "duplicates_dropped": 0,
+  "missing_images": 5,
+  "missing_image_ids": [
+    39403,
+    39410,
+    39401,
+    39425,
+    12347
+  ],
+  "broken_images": 0,
+  "broken_image_ids": [],
+  "clean_products": 44441
+}

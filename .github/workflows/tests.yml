@@ -1,0 +1,35 @@
+name: tests
+on: [push, pull_request]
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: No merge-conflict markers in the repo
+        run: |
+          if git grep -nE '^(<<<<<<< |>>>>>>> )' -- . ':!.github' ':!.pre-commit-config.yaml'; then
+            echo "merge conflict markers found - resolve them before committing"; exit 1
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      # The tests use fake encoders, so torch / open_clip are NOT needed here (keeps CI fast).
+      - name: Install test dependencies
+        run: pip install pandas pillow tqdm scikit-learn matplotlib numpy openpyxl faiss-cpu pytest
+
+      # CPU-only torch (small): lets the training-loop tests run too. Real CLIP is still not needed.
+      - name: Install CPU torch
+        run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Make `import src` work (uses pyproject.toml)
+        run: pip install -e . --no-deps
+
+      - name: Every notebook is valid JSON
+        run: python -c "import glob, json; [json.load(open(f, encoding='utf-8')) for f in glob.glob('notebooks/*.ipynb')]; print('notebooks OK')"
+
+      - run: pytest -q
