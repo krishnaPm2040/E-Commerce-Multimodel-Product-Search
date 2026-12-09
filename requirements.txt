@@ -11,3 +11,4 @@ scikit-learn==1.9.1
 torch==2.15.0
 torchvision==0.29.2
 tqdm==4.70.1
+mlflow-skinny

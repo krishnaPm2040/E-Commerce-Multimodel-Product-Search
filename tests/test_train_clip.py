@@ -304,4 +304,4 @@ def test_missing_photo_stops_training_before_the_first_step(tmp_path):
     with pytest.raises(FileNotFoundError):
         train(TrainConfig(batch_size=4, mixed_precision=False, num_workers=0),
               bundle=(TinyClip(), fake_preprocess, fake_tokenizer), train_data=train_data, val_data=val_data,
-              out_dir=tmp_path / "run", images_dir=tmp_path)
+              out_dir=tmp_path / "run", images_dir=tmp_path) 
