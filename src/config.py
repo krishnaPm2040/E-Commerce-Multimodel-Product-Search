@@ -47,6 +47,11 @@ TEST_AUTO_CSV = DATA_DIR / "test_auto.csv"      # test-split captions used as qu
 TEST_HUMAN_CSV = DATA_DIR / "test_human.csv"    # 100 hand-written queries with labelled rules (M3.1, M3.2)
 TEST_IMAGE_CSV = DATA_DIR / "test_image.csv"    # 50 test photos used as queries (M3.3)
 
+WANDB_PROJECT = "fashion-clip-search"
+# Fine-tuning outputs (M4.2 / M4.3)
+HEADLINE_RULE = "attribute"          # "attribute" | "attribute_core" | "exact_item"
+MODEL_DIR = MODELS_DIR / "clip-fashion"
+NOTES_DIR = ROOT / "notes"
 # Fine-tuning (M4.1)
 TRAIN_LR = 1e-5                 # small: the pretrained weights are already good (range 1e-6 to 1e-5)
 TRAIN_WEIGHT_DECAY = 0.1

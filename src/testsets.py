@@ -78,7 +78,8 @@ def validate_human_set(df, meta, expected=None, min_relevant=5):
     n_relevant = count_relevant(rules, meta)
     for qid, query, n in zip(df["id"], df["query"], n_relevant):
         if n < min_relevant:
-            problems.append(f"{qid} '{query}': only {n} correct products in the catalogue (need at least {min_relevant})")
+            problems.append(f"{qid} '{query}': only {n} correct products in the catalogue "
+                            f"(need at least {min_relevant})")
     if "n_relevant" in df.columns:
         stored = pd.to_numeric(df["n_relevant"], errors="coerce").to_numpy()
         stale = df["id"][stored != n_relevant]

@@ -4,7 +4,7 @@ import pytest
 from PIL import Image
 
 from src.embed import l2_normalize
-from src.index import ProductIndex, build_index, check_index, measure_latency
+from src.index import ProductIndex, check_index, measure_latency
 
 
 @pytest.fixture

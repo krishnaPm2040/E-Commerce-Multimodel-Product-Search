@@ -38,7 +38,7 @@ def load_clip_models(model_name=config.CLIP_MODEL, pretrained=config.CLIP_PRETRA
     """
     import contextlib
 
-    import open_clip   # imported here so the rest of the file works without torch
+    import open_clip  # imported here so the rest of the file works without torch
     import torch
 
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")

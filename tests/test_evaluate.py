@@ -6,8 +6,7 @@ import pandas as pd
 import pytest
 
 from src.embed import l2_normalize
-from src.evaluate import (RULE_COLS, build_auto_testset, evaluate_auto, rule_from_labels,
-                          save_results, search_in_batches)
+from src.evaluate import RULE_COLS, build_auto_testset, evaluate_auto, rule_from_labels, save_results, search_in_batches
 from src.index import ProductIndex
 from src.metadata import load_metadata
 

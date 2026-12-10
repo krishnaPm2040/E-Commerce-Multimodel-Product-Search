@@ -12,7 +12,7 @@ models/
 !results/**/*.png
 # Experiment tracking output
 mlruns/
-wandb/
+reports/
 
 # Python / environment
 .venv/

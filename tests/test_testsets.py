@@ -9,9 +9,19 @@ from PIL import Image
 from src.embed import l2_normalize
 from src.index import ProductIndex
 from src.metadata import load_metadata
-from src.testsets import (RULE_FIELDS, count_relevant, evaluate_by_group, evaluate_human, evaluate_image,
-                          human_rules, load_human_set, parse_rule, pick_image_queries, validate_human_set,
-                          validate_image_set)
+from src.testsets import (
+    RULE_FIELDS,
+    count_relevant,
+    evaluate_by_group,
+    evaluate_human,
+    evaluate_image,
+    human_rules,
+    load_human_set,
+    parse_rule,
+    pick_image_queries,
+    validate_human_set,
+    validate_image_set,
+)
 
 TYPES = ["Jeans", "Shirts", "Watches", "Heels"]
 COLOURS = ["Black", "Blue"]

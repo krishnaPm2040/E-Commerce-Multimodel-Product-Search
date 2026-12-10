@@ -4,8 +4,7 @@ import pandas as pd
 import pytest
 from PIL import Image
 
-from src.embed import (check_embeddings, embed_images, l2_normalize, load_embeddings,
-                       product_ids, save_embeddings)
+from src.embed import check_embeddings, embed_images, l2_normalize, load_embeddings, product_ids, save_embeddings
 
 
 def fake_encode(images):

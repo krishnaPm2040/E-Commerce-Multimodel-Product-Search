@@ -5,8 +5,16 @@ import pytest
 
 from src.embed import l2_normalize
 from src.index import ProductIndex
-from src.metrics import (attribute_relevance, evaluate, exact_relevance, ndcg_at_k,
-                         per_query_metrics, precision_at_k, recall_at_k, reciprocal_rank)
+from src.metrics import (
+    attribute_relevance,
+    evaluate,
+    exact_relevance,
+    ndcg_at_k,
+    per_query_metrics,
+    precision_at_k,
+    recall_at_k,
+    reciprocal_rank,
+)
 
 # three queries, 10 ranked results each (1 = hit)
 #   A: first hit at rank 3     B: first hit at rank 7     C: no hit

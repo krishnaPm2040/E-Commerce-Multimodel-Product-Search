@@ -2,7 +2,11 @@
 
 ## Setup (Windows, Python 3.12)
 ```
-
+py -3.12.10 -m venv .venv
+.venv\Scripts\activate.bat
+pip install -r requirements.txt
+pytest -q
+```
 
 Project folders:
 ```
@@ -13,11 +17,6 @@ tests/           pytest tests
 results/         saved numbers
 app/             Gradio app
 requirements.txt pandas pillow tqdm scikit-learn matplotlib pytest ipykernel
-```
-py -3.12.10 -m venv .venv
-.venv\Scripts\activate.bat
-pip install -r requirements.txt
-pytest -q
 ```
 ## Load and clean the data
 Dataset: Kaggle [Fashion Product Images (Small)](https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small).
@@ -43,7 +42,7 @@ Output: `data/styles_clean.csv`
 
 Charts are in `results/eda/`. Findings, computed from `data/styles_clean.csv`:
 
-1. **Gender is skewed.** Men 49.86%, Women 41.93%, Unisex 4.87%, Boys 1.87%, Girls 1.87%.
+1. **Gender is skewed.** Men 49.86%, Women 41.93%, Unisex 4.87%, Boys 1.87%, Girls 1.47%.
 2. **Three main categories dominate.** Apparel 48.14%, Accessories 25.4%, Footwear 20.8%. The other four
    main categories together are under 6%.
 3. **Article types are very uneven.** There are 142 article types. The top 5 (Tshirts, Shirts, Casual Shoes,

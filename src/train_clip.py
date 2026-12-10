@@ -58,6 +58,7 @@ class TrainConfig:
     seed: int = config.SEED
     run_name: str = "clip-ft"
     max_steps: int | None = None          # stop early (smoke tests)
+    select_metric: str = "val_loss"       # validation metric that chooses best.pt (M4.2)
     log_every: int = 50
 
     def validate(self) -> None:
@@ -74,6 +75,8 @@ class TrainConfig:
             raise ValueError("freeze must be 'none', 'text' or 'image'")
         if self.max_steps is not None and self.max_steps < 1:
             raise ValueError("max_steps must be at least 1")
+        if not self.select_metric:
+            raise ValueError("select_metric must not be empty")
 
 
 # ===================================================== pure helpers (no torch needed)
@@ -87,6 +90,9 @@ def lr_at_step(step: int, total_steps: int, warmup_steps: int, base_lr: float, m
     progress = min(1.0, max(0.0, progress))
     return base_lr * (min_lr_frac + (1 - min_lr_frac) * 0.5 * (1 + math.cos(math.pi * progress)))
 
+def higher_is_better(metric: str) -> bool:
+    """Recall/accuracy/MRR go up; losses go down."""
+    return "loss" not in metric.lower()
 
 def caption_group_ids(captions) -> np.ndarray:
     """Same number for identical captions (used to stop identical captions acting as negatives)."""
@@ -327,11 +333,13 @@ def evaluate_loss(model, loader, device, use_amp: bool) -> dict:
 
 # =================================================================== training loop
 def train(cfg: TrainConfig | None = None, *, bundle=None, train_data=None, val_data=None,
-          on_epoch_end=None, device=None, out_dir=None, images_dir=config.IMAGES_DIR) -> dict:
+          on_train_start=None, on_epoch_end=None, device=None, out_dir=None,
+          images_dir=config.IMAGES_DIR) -> dict:
     """Fine-tune CLIP. Returns the run record (also written to <out_dir>/train_log.json).
 
     bundle:        (model, preprocess, tokenizer) to use instead of loading pretrained CLIP (tests)
     train_data / val_data: (ids, captions) to use instead of the split files (tests)
+    on_train_start: function(model) called once before training; returns epoch-0 metrics (M4.2)
     on_epoch_end:  function(epoch, metrics: dict, model) called after every epoch (M4.2 hook)
     """
     import torch
@@ -389,7 +397,15 @@ def train(cfg: TrainConfig | None = None, *, bundle=None, train_data=None, val_d
     log.info("training on %s (mixed precision: %s) | %d train / %d val pairs | %d steps per epoch | frozen: %s",
              device, use_amp, len(train_ids), len(val_ids), steps_per_epoch, cfg.freeze)
 
+    epoch0 = {}
+    if on_train_start is not None:
+        extra = on_train_start(model)
+        if isinstance(extra, dict):
+            epoch0 = dict(extra)
+
     history, step, best_val, started = [], 0, float("inf"), time.perf_counter()
+    higher = higher_is_better(cfg.select_metric)
+    best_value, best_epoch = None, None
     try:
         for epoch in range(cfg.epochs):
             model.train()
@@ -430,13 +446,21 @@ def train(cfg: TrainConfig | None = None, *, bundle=None, train_data=None, val_d
                 extra = on_epoch_end(epoch + 1, metrics, model)
                 if isinstance(extra, dict):
                     metrics.update(extra)
+            if cfg.select_metric not in metrics:
+                raise ValueError(
+                    f"{cfg.select_metric!r} was not produced by the validation hook; "
+                    f"available metrics: {sorted(k for k in metrics if k != 'epoch')}"
+                )
+            value = float(metrics[cfg.select_metric])
+            improved = best_value is None or (value > best_value if higher else value < best_value)
             history.append(metrics)
             log.info("epoch %d: train %.4f | val %.4f | val acc %.3f", epoch + 1, metrics["train_loss"],
                      metrics["val_loss"], metrics["val_acc"])
 
-            if metrics["val_loss"] < best_val:
-                best_val = metrics["val_loss"]
+            if improved:
+                best_value, best_epoch = value, epoch + 1
                 save_checkpoint(model, cfg, out_dir / "best.pt", epoch + 1, metrics)
+            best_val = min(best_val, metrics["val_loss"])
             if step >= total_steps:
                 break
     except torch.cuda.OutOfMemoryError as err:
@@ -449,7 +473,9 @@ def train(cfg: TrainConfig | None = None, *, bundle=None, train_data=None, val_d
         "gpu": torch.cuda.get_device_name(0) if on_gpu else None,
         "peak_gpu_gb": round(torch.cuda.max_memory_allocated() / 2**30, 2) if on_gpu else None,
         "n_train": len(train_ids), "n_val": len(val_ids), "steps": step, "frozen_parameters": n_frozen,
-        "best_val_loss": best_val, "seconds": round(time.perf_counter() - started, 1), "history": history,
+        "selected_by": cfg.select_metric, "best_epoch": best_epoch, "best_value": best_value,
+        "epoch0": epoch0, "best_val_loss": best_val,
+        "seconds": round(time.perf_counter() - started, 1), "history": history,
         "versions": {"python": platform.python_version(), "torch": torch.__version__},
     }
     (out_dir / "train_log.json").write_text(json.dumps(record, indent=2), encoding="utf-8")
