@@ -29,8 +29,23 @@ def product_ids(captions_csv=config.CAPTIONS_CSV):
     return np.sort(ids.to_numpy())
 
 
-def load_clip_models(model_name=config.CLIP_MODEL, pretrained=config.CLIP_PRETRAINED, device=None):
+def load_checkpoint(model, path, map_location="cpu"):
+    """Load a training checkpoint (or a plain state_dict) into model. Returns its metrics."""
+    import torch
+    checkpoint = torch.load(path, map_location=map_location, weights_only=False)
+    if isinstance(checkpoint, dict) and "model" in checkpoint:
+        state, metrics = checkpoint["model"], checkpoint.get("metrics", {})
+    else:
+        state, metrics = checkpoint, {}
+    model.load_state_dict(state)
+    return metrics
+
+
+def load_clip_models(model_name=config.CLIP_MODEL, pretrained=config.CLIP_PRETRAINED, device=None,
+                     checkpoint=None):
     """Load pretrained CLIP once. Returns (encode_image, encode_text, device).
+
+    checkpoint: optional fine-tuned best.pt to load after the pretrained weights (M4.4).
 
     encode_image(list of PIL RGB images) -> numpy (n, 512)
     encode_text(list of strings)         -> numpy (n, 512)
@@ -44,6 +59,8 @@ def load_clip_models(model_name=config.CLIP_MODEL, pretrained=config.CLIP_PRETRA
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     model, _, preprocess = open_clip.create_model_and_transforms(model_name, pretrained=pretrained)
     tokenizer = open_clip.get_tokenizer(model_name)
+    if checkpoint is not None:
+        load_checkpoint(model, checkpoint, map_location=device)
     model = model.to(device).eval()
 
     def amp():  # half precision on GPU: faster, less memory

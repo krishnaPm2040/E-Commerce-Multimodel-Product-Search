@@ -52,6 +52,10 @@ WANDB_PROJECT = "fashion-clip-search"
 HEADLINE_RULE = "attribute"          # "attribute" | "attribute_core" | "exact_item"
 MODEL_DIR = MODELS_DIR / "clip-fashion"
 NOTES_DIR = ROOT / "notes"
+
+# Fine-tuning evaluation (M4.4)
+FT_EMB = EMBED_DIR / "ft.npy"
+FT_IDS = EMBED_DIR / "ft_ids.npy"
 # Fine-tuning (M4.1)
 TRAIN_LR = 1e-5                 # small: the pretrained weights are already good (range 1e-6 to 1e-5)
 TRAIN_WEIGHT_DECAY = 0.1
