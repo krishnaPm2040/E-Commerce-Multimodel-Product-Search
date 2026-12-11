@@ -1,0 +1,19 @@
+{
+  "scores": {
+    "attribute": {
+      "Recall@5": 0.78,
+      "Recall@10": 0.88,
+      "MRR": 0.6493174603174603,
+      "nDCG@10": 0.4216281147956056,
+      "n_queries": 50
+    }
+  },
+  "system": "fine-tuned CLIP",
+  "run": "lr1e-5",
+  "selected_on": "validation split (val_recall_at_10, hit rule 'attribute')",
+  "model": "ViT-B-32",
+  "weights": "fine-tuned from openai",
+  "test_set": "image",
+  "k": 10,
+  "seed": 42
+}

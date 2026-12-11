@@ -1,0 +1,33 @@
+{
+  "scores": {
+    "attribute": {
+      "Recall@5": 0.8834645669291339,
+      "Recall@10": 0.9331833520809899,
+      "MRR": 0.7395536272251683,
+      "nDCG@10": 0.6179145192380484,
+      "n_queries": 4445
+    },
+    "attribute_core": {
+      "Recall@5": 0.9511811023622048,
+      "Recall@10": 0.9743532058492689,
+      "MRR": 0.8432376310104094,
+      "nDCG@10": 0.7480133572186853,
+      "n_queries": 4445
+    },
+    "exact_item": {
+      "Recall@5": 0.11451068616422948,
+      "Recall@10": 0.17592800899887515,
+      "MRR": 0.06490652954095023,
+      "nDCG@10": 0.09074401120087448,
+      "n_queries": 4445
+    }
+  },
+  "system": "fine-tuned CLIP",
+  "run": "lr1e-5",
+  "selected_on": "validation split (val_recall_at_10, hit rule 'attribute')",
+  "model": "ViT-B-32",
+  "weights": "fine-tuned from openai",
+  "test_set": "auto",
+  "k": 10,
+  "seed": 42
+}

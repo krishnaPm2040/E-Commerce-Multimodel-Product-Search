@@ -1,0 +1,42 @@
+{
+  "scores": {
+    "attribute": {
+      "Recall@5": 0.97,
+      "Recall@10": 0.97,
+      "MRR": 0.8808333333333335,
+      "nDCG@10": 0.7838397806817112,
+      "n_queries": 100
+    }
+  },
+  "system": "fine-tuned CLIP",
+  "run": "lr1e-5",
+  "selected_on": "validation split (val_recall_at_10, hit rule 'attribute')",
+  "model": "ViT-B-32",
+  "weights": "fine-tuned from openai",
+  "test_set": "human",
+  "k": 10,
+  "seed": 42,
+  "by_difficulty": {
+    "easy": {
+      "Recall@5": 0.9714285714285714,
+      "Recall@10": 0.9714285714285714,
+      "MRR": 0.8904761904761905,
+      "nDCG@10": 0.8164629804848533,
+      "n_queries": 35
+    },
+    "hard": {
+      "Recall@5": 0.9333333333333333,
+      "Recall@10": 0.9333333333333333,
+      "MRR": 0.8666666666666667,
+      "nDCG@10": 0.735072370408243,
+      "n_queries": 30
+    },
+    "medium": {
+      "Recall@5": 1.0,
+      "Recall@10": 1.0,
+      "MRR": 0.8833333333333334,
+      "nDCG@10": 0.7930172182558274,
+      "n_queries": 35
+    }
+  }
+}
