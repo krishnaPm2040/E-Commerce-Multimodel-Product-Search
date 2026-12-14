@@ -21,6 +21,72 @@ app/             Gradio app
 requirements.txt pandas pillow tqdm scikit-learn matplotlib pytest ipykernel
 ```
 
+## How it works
+
+```mermaid
+flowchart TD
+    S([Start]) --> A1
+
+    subgraph L1["Day 1: Data"]
+        direction LR
+        A1["Download Kaggle<br>fashion dataset"] --> A2["Load and clean data"]
+        A2 --> D1{"Every product has<br>photo and labels?"}
+        D1 -- No --> A3["Drop or repair row"]
+        A3 --> A2
+        D1 -- Yes --> A4["Build captions<br>from labels"]
+        A4 --> A5["Split train val test<br>80 / 10 / 10"]
+    end
+
+    subgraph L2["Day 2-3: Baseline CLIP"]
+        direction LR
+        B1["Embed all photos<br>with CLIP"] --> B2["Build FAISS index"]
+        B2 --> B3["Score on test sets"]
+    end
+
+    subgraph L3["Day 4: Fine-tuning GPU"]
+        direction LR
+        C1["Train CLIP on<br>train split"] --> D2{"Validation Recall@10<br>improved?"}
+        D2 -- No --> C2["Lower learning rate<br>or freeze text encoder"]
+        C2 --> C1
+        D2 -- Yes --> C3["Re-embed photos with<br>fine-tuned model"]
+        C3 --> C4["Score all test sets<br>once"]
+    end
+
+    subgraph L4["Day 5: Query Understanding"]
+        direction LR
+        E1["Parse queries"] --> E2["Extract attributes"]
+        E2 --> E3["Hybrid search<br>CLIP + filters"]
+    end
+
+    subgraph L5["Day 6: App & Deploy"]
+        direction LR
+        F1["Gradio app"] --> F2["Filters in UI"]
+        F2 --> F3["Push to HF Hub"]
+        F3 --> F4["Deploy to Spaces"]
+    end
+
+    subgraph L6["Day 7: Docs & Demo"]
+        direction LR
+        G1["Results section"] --> G2["Charts + charts"]
+        G2 --> G3["Limitations"]
+        G3 --> G4["Demo video"]
+        G4 --> G5["Final review"]
+    end
+
+    A5 --> B1
+    B3 --> C1
+    C4 --> E1
+    E3 --> F1
+    F4 --> G1
+
+    classDef term fill:#1aa6a0,stroke:#0f7d78,color:#ffffff
+    classDef step fill:#1f78d1,stroke:#14589c,color:#ffffff
+    classDef decision fill:#f2a65a,stroke:#c77d2e,color:#1b1b1b
+    class S,Z term
+    class A1,A2,A3,A4,A5,B1,B2,B3,C1,C2,C3,C4,E1,E2,E3,F1,F2,F3,F4,G1,G2,G3,G4,G5 step
+    class D1,D2,D3 decision
+```
+
 ## Load and clean the data
 
 Dataset: Kaggle [Fashion Product Images (Small)](https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small).
