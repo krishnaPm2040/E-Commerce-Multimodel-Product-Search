@@ -22,5 +22,5 @@ __pycache__/
 .env
 .vscode/
 check_day6.py
-errors.md
+
 day6/
