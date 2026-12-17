@@ -1,0 +1,1094 @@
+[
+  {
+    "index": 21,
+    "query": "blue sandals for women",
+    "word_count": 4,
+    "expected": {
+      "gender": [
+        "women",
+        "unisex"
+      ],
+      "articleType": [
+        "sandals"
+      ],
+      "baseColour": [
+        "blue",
+        "navy blue",
+        "turquoise blue"
+      ]
+    },
+    "mismatches": {},
+    "primary_cause": "No identified attribute mismatch",
+    "retrieved": [
+      {
+        "rank": 1,
+        "id": 53138,
+        "gender": "Women",
+        "masterCategory": "Footwear",
+        "subCategory": "Shoes",
+        "articleType": "Heels",
+        "baseColour": "Blue",
+        "season": "Winter",
+        "usage": "Casual"
+      },
+      {
+        "rank": 2,
+        "id": 14384,
+        "gender": "Women",
+        "masterCategory": "Footwear",
+        "subCategory": "Shoes",
+        "articleType": "Heels",
+        "baseColour": "Blue",
+        "season": "Winter",
+        "usage": "Casual"
+      },
+      {
+        "rank": 3,
+        "id": 6342,
+        "gender": "Women",
+        "masterCategory": "Footwear",
+        "subCategory": "Shoes",
+        "articleType": "Heels",
+        "baseColour": "Blue",
+        "season": "Winter",
+        "usage": "Casual"
+      },
+      {
+        "rank": 4,
+        "id": 14477,
+        "gender": "Women",
+        "masterCategory": "Footwear",
+        "subCategory": "Shoes",
+        "articleType": "Heels",
+        "baseColour": "Blue",
+        "season": "Summer",
+        "usage": "Casual"
+      },
+      {
+        "rank": 5,
+        "id": 2879,
+        "gender": "Women",
+        "masterCategory": "Footwear",
+        "subCategory": "Shoes",
+        "articleType": "Heels",
+        "baseColour": "Blue",
+        "season": "Winter",
+        "usage": "Casual"
+      },
+      {
+        "rank": 6,
+        "id": 36615,
+        "gender": "Women",
+        "masterCategory": "Footwear",
+        "subCategory": "Shoes",
+        "articleType": "Heels",
+        "baseColour": "Blue",
+        "season": "Winter",
+        "usage": "Casual"
+      },
+      {
+        "rank": 7,
+        "id": 43006,
+        "gender": "Men",
+        "masterCategory": "Footwear",
+        "subCategory": "Sandal",
+        "articleType": "Sandals",
+        "baseColour": "Black",
+        "season": "Fall",
+        "usage": "Casual"
+      },
+      {
+        "rank": 8,
+        "id": 56935,
+        "gender": "Women",
+        "masterCategory": "Footwear",
+        "subCategory": "Shoes",
+        "articleType": "Heels",
+        "baseColour": "Blue",
+        "season": "Winter",
+        "usage": "Casual"
+      },
+      {
+        "rank": 9,
+        "id": 17003,
+        "gender": "Women",
+        "masterCategory": "Footwear",
+        "subCategory": "Shoes",
+        "articleType": "Flats",
+        "baseColour": "Blue",
+        "season": "Winter",
+        "usage": "Casual"
+      },
+      {
+        "rank": 10,
+        "id": 55648,
+        "gender": "Women",
+        "masterCategory": "Footwear",
+        "subCategory": "Shoes",
+        "articleType": "Flats",
+        "baseColour": "Blue",
+        "season": "Winter",
+        "usage": "Casual"
+      }
+    ]
+  },
+  {
+    "index": 31,
+    "query": "girls pink top",
+    "word_count": 3,
+    "expected": {
+      "gender": [
+        "girls"
+      ],
+      "articleType": [
+        "tops"
+      ],
+      "baseColour": [
+        "pink",
+        "rose"
+      ]
+    },
+    "mismatches": {
+      "gender": {
+        "expected": [
+          "girls"
+        ],
+        "retrieved": [
+          "unisex",
+          "women"
+        ]
+      }
+    },
+    "primary_cause": "Gender mismatch",
+    "retrieved": [
+      {
+        "rank": 1,
+        "id": 52097,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Tops",
+        "baseColour": "Pink",
+        "season": "Summer",
+        "usage": "Casual"
+      },
+      {
+        "rank": 2,
+        "id": 2280,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Tshirts",
+        "baseColour": "Pink",
+        "season": "Fall",
+        "usage": "Sports"
+      },
+      {
+        "rank": 3,
+        "id": 45946,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Tshirts",
+        "baseColour": "White",
+        "season": "Summer",
+        "usage": "Casual"
+      },
+      {
+        "rank": 4,
+        "id": 41388,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Shirts",
+        "baseColour": "Pink",
+        "season": "Summer",
+        "usage": "Casual"
+      },
+      {
+        "rank": 5,
+        "id": 16534,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Tops",
+        "baseColour": "Pink",
+        "season": "Fall",
+        "usage": "Casual"
+      },
+      {
+        "rank": 6,
+        "id": 2293,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Tshirts",
+        "baseColour": "Pink",
+        "season": "Fall",
+        "usage": "Casual"
+      },
+      {
+        "rank": 7,
+        "id": 22391,
+        "gender": "Unisex",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Tshirts",
+        "baseColour": "Pink",
+        "season": "Fall",
+        "usage": "Casual"
+      },
+      {
+        "rank": 8,
+        "id": 44699,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Tops",
+        "baseColour": "Pink",
+        "season": "Summer",
+        "usage": "Casual"
+      },
+      {
+        "rank": 9,
+        "id": 41777,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Tops",
+        "baseColour": "Pink",
+        "season": "Summer",
+        "usage": "Casual"
+      },
+      {
+        "rank": 10,
+        "id": 25923,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Tshirts",
+        "baseColour": "Pink",
+        "season": "Summer",
+        "usage": "Casual"
+      }
+    ]
+  },
+  {
+    "index": 32,
+    "query": "boys blue shirt",
+    "word_count": 3,
+    "expected": {
+      "gender": [
+        "boys"
+      ],
+      "articleType": [
+        "shirts"
+      ],
+      "baseColour": [
+        "blue",
+        "navy blue",
+        "turquoise blue"
+      ]
+    },
+    "mismatches": {
+      "gender": {
+        "expected": [
+          "boys"
+        ],
+        "retrieved": [
+          "men",
+          "women"
+        ]
+      }
+    },
+    "primary_cause": "Gender mismatch",
+    "retrieved": [
+      {
+        "rank": 1,
+        "id": 2617,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Tshirts",
+        "baseColour": "Red",
+        "season": "Summer",
+        "usage": "Sports"
+      },
+      {
+        "rank": 2,
+        "id": 11665,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Tshirts",
+        "baseColour": "Blue",
+        "season": "Fall",
+        "usage": "Casual"
+      },
+      {
+        "rank": 3,
+        "id": 15145,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Shirts",
+        "baseColour": "Navy Blue",
+        "season": "Fall",
+        "usage": "Casual"
+      },
+      {
+        "rank": 4,
+        "id": 46378,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Shirts",
+        "baseColour": "Blue",
+        "season": "Summer",
+        "usage": "Casual"
+      },
+      {
+        "rank": 5,
+        "id": 58808,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Shirts",
+        "baseColour": "Navy Blue",
+        "season": "Fall",
+        "usage": "Smart Casual"
+      },
+      {
+        "rank": 6,
+        "id": 22400,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Shirts",
+        "baseColour": "Blue",
+        "season": "Summer",
+        "usage": "Formal"
+      },
+      {
+        "rank": 7,
+        "id": 8816,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Shirts",
+        "baseColour": "Blue",
+        "season": "Fall",
+        "usage": "Casual"
+      },
+      {
+        "rank": 8,
+        "id": 13334,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Shirts",
+        "baseColour": "Blue",
+        "season": "Fall",
+        "usage": "Casual"
+      },
+      {
+        "rank": 9,
+        "id": 13333,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Shirts",
+        "baseColour": "Blue",
+        "season": "Fall",
+        "usage": "Casual"
+      },
+      {
+        "rank": 10,
+        "id": 51404,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Shirts",
+        "baseColour": "Blue",
+        "season": "Summer",
+        "usage": "Casual"
+      }
+    ]
+  },
+  {
+    "index": 53,
+    "query": "navy blue sweater for men",
+    "word_count": 5,
+    "expected": {
+      "gender": [
+        "men",
+        "unisex"
+      ],
+      "articleType": [
+        "sweaters"
+      ],
+      "baseColour": [
+        "navy blue"
+      ]
+    },
+    "mismatches": {},
+    "primary_cause": "No identified attribute mismatch",
+    "retrieved": [
+      {
+        "rank": 1,
+        "id": 18969,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Sweaters",
+        "baseColour": "Blue",
+        "season": "Fall",
+        "usage": "Casual"
+      },
+      {
+        "rank": 2,
+        "id": 11522,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Sweaters",
+        "baseColour": "Blue",
+        "season": "Fall",
+        "usage": "Casual"
+      },
+      {
+        "rank": 3,
+        "id": 23141,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Sweatshirts",
+        "baseColour": "Navy Blue",
+        "season": "Fall",
+        "usage": "Casual"
+      },
+      {
+        "rank": 4,
+        "id": 19551,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Sweatshirts",
+        "baseColour": "Blue",
+        "season": "Summer",
+        "usage": "Casual"
+      },
+      {
+        "rank": 5,
+        "id": 21120,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Sweaters",
+        "baseColour": "Purple",
+        "season": "Fall",
+        "usage": "Casual"
+      },
+      {
+        "rank": 6,
+        "id": 19327,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Sweatshirts",
+        "baseColour": "Navy Blue",
+        "season": "Fall",
+        "usage": "Casual"
+      },
+      {
+        "rank": 7,
+        "id": 18623,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Sweaters",
+        "baseColour": "Blue",
+        "season": "Fall",
+        "usage": "Casual"
+      },
+      {
+        "rank": 8,
+        "id": 5741,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Tshirts",
+        "baseColour": "Blue",
+        "season": "Summer",
+        "usage": "Casual"
+      },
+      {
+        "rank": 9,
+        "id": 19547,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Sweatshirts",
+        "baseColour": "Blue",
+        "season": "Fall",
+        "usage": "Casual"
+      },
+      {
+        "rank": 10,
+        "id": 14096,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Tshirts",
+        "baseColour": "Blue",
+        "season": "Fall",
+        "usage": "Casual"
+      }
+    ]
+  },
+  {
+    "index": 56,
+    "query": "red tshirt for boys",
+    "word_count": 4,
+    "expected": {
+      "gender": [
+        "boys"
+      ],
+      "articleType": [
+        "tshirts"
+      ],
+      "baseColour": [
+        "red"
+      ]
+    },
+    "mismatches": {
+      "gender": {
+        "expected": [
+          "boys"
+        ],
+        "retrieved": [
+          "men"
+        ]
+      }
+    },
+    "primary_cause": "Gender mismatch",
+    "retrieved": [
+      {
+        "rank": 1,
+        "id": 24969,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Tshirts",
+        "baseColour": "Red",
+        "season": "Summer",
+        "usage": "Casual"
+      },
+      {
+        "rank": 2,
+        "id": 6690,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Tshirts",
+        "baseColour": "Red",
+        "season": "Summer",
+        "usage": "Casual"
+      },
+      {
+        "rank": 3,
+        "id": 2158,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Tshirts",
+        "baseColour": "Red",
+        "season": "Spring",
+        "usage": "Casual"
+      },
+      {
+        "rank": 4,
+        "id": 2349,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Tshirts",
+        "baseColour": "Red",
+        "season": "Fall",
+        "usage": "Casual"
+      },
+      {
+        "rank": 5,
+        "id": 18924,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Tshirts",
+        "baseColour": "Red",
+        "season": "Fall",
+        "usage": "Casual"
+      },
+      {
+        "rank": 6,
+        "id": 4090,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Tshirts",
+        "baseColour": "Red",
+        "season": "Summer",
+        "usage": "Casual"
+      },
+      {
+        "rank": 7,
+        "id": 17933,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Tshirts",
+        "baseColour": "Red",
+        "season": "Fall",
+        "usage": "Casual"
+      },
+      {
+        "rank": 8,
+        "id": 18616,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Tshirts",
+        "baseColour": "Red",
+        "season": "Fall",
+        "usage": "Sports"
+      },
+      {
+        "rank": 9,
+        "id": 18570,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Tshirts",
+        "baseColour": "Red",
+        "season": "Fall",
+        "usage": "Casual"
+      },
+      {
+        "rank": 10,
+        "id": 18240,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Tshirts",
+        "baseColour": "Red",
+        "season": "Fall",
+        "usage": "Casual"
+      }
+    ]
+  },
+  {
+    "index": 59,
+    "query": "kurta set for women",
+    "word_count": 4,
+    "expected": {
+      "gender": [
+        "women",
+        "unisex"
+      ],
+      "articleType": [
+        "kurta sets"
+      ]
+    },
+    "mismatches": {
+      "articleType": {
+        "expected": [
+          "kurta sets"
+        ],
+        "retrieved": [
+          "kurtas",
+          "kurtis",
+          "tunics"
+        ]
+      }
+    },
+    "primary_cause": "Category mismatch",
+    "retrieved": [
+      {
+        "rank": 1,
+        "id": 27270,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Kurtas",
+        "baseColour": "Maroon",
+        "season": "Fall",
+        "usage": "Ethnic"
+      },
+      {
+        "rank": 2,
+        "id": 46998,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Kurtas",
+        "baseColour": "Brown",
+        "season": "Summer",
+        "usage": "Ethnic"
+      },
+      {
+        "rank": 3,
+        "id": 24152,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Kurtas",
+        "baseColour": "Purple",
+        "season": "Fall",
+        "usage": "Ethnic"
+      },
+      {
+        "rank": 4,
+        "id": 27089,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Kurtas",
+        "baseColour": "Brown",
+        "season": "Summer",
+        "usage": "Ethnic"
+      },
+      {
+        "rank": 5,
+        "id": 54551,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Tunics",
+        "baseColour": "Blue",
+        "season": "Summer",
+        "usage": "Casual"
+      },
+      {
+        "rank": 6,
+        "id": 59375,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Kurtas",
+        "baseColour": "White",
+        "season": "Summer",
+        "usage": "Ethnic"
+      },
+      {
+        "rank": 7,
+        "id": 58660,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Kurtas",
+        "baseColour": "Green",
+        "season": "Summer",
+        "usage": "Ethnic"
+      },
+      {
+        "rank": 8,
+        "id": 54081,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Kurtis",
+        "baseColour": "Red",
+        "season": "Summer",
+        "usage": "Ethnic"
+      },
+      {
+        "rank": 9,
+        "id": 58691,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Kurtas",
+        "baseColour": "Green",
+        "season": "Summer",
+        "usage": "Ethnic"
+      },
+      {
+        "rank": 10,
+        "id": 47018,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Topwear",
+        "articleType": "Kurtas",
+        "baseColour": "Mustard",
+        "season": "Summer",
+        "usage": "Ethnic"
+      }
+    ]
+  },
+  {
+    "index": 67,
+    "query": "women's black sandals",
+    "word_count": 3,
+    "expected": {
+      "gender": [
+        "women",
+        "unisex"
+      ],
+      "articleType": [
+        "sandals"
+      ],
+      "baseColour": [
+        "black"
+      ]
+    },
+    "mismatches": {},
+    "primary_cause": "No identified attribute mismatch",
+    "retrieved": [
+      {
+        "rank": 1,
+        "id": 53136,
+        "gender": "Women",
+        "masterCategory": "Footwear",
+        "subCategory": "Shoes",
+        "articleType": "Heels",
+        "baseColour": "Black",
+        "season": "Winter",
+        "usage": "Casual"
+      },
+      {
+        "rank": 2,
+        "id": 45825,
+        "gender": "Women",
+        "masterCategory": "Footwear",
+        "subCategory": "Shoes",
+        "articleType": "Heels",
+        "baseColour": "Black",
+        "season": "Summer",
+        "usage": "Casual"
+      },
+      {
+        "rank": 3,
+        "id": 3578,
+        "gender": "Men",
+        "masterCategory": "Footwear",
+        "subCategory": "Sandal",
+        "articleType": "Sports Sandals",
+        "baseColour": "Black",
+        "season": "Summer",
+        "usage": "Casual"
+      },
+      {
+        "rank": 4,
+        "id": 27075,
+        "gender": "Women",
+        "masterCategory": "Footwear",
+        "subCategory": "Shoes",
+        "articleType": "Heels",
+        "baseColour": "Black",
+        "season": "Winter",
+        "usage": "Casual"
+      },
+      {
+        "rank": 5,
+        "id": 50783,
+        "gender": "Women",
+        "masterCategory": "Footwear",
+        "subCategory": "Shoes",
+        "articleType": "Heels",
+        "baseColour": "Black",
+        "season": "Winter",
+        "usage": "Casual"
+      },
+      {
+        "rank": 6,
+        "id": 12965,
+        "gender": "Men",
+        "masterCategory": "Footwear",
+        "subCategory": "Sandal",
+        "articleType": "Sandals",
+        "baseColour": "Black",
+        "season": "Fall",
+        "usage": "Casual"
+      },
+      {
+        "rank": 7,
+        "id": 12822,
+        "gender": "Men",
+        "masterCategory": "Footwear",
+        "subCategory": "Sandal",
+        "articleType": "Sandals",
+        "baseColour": "Black",
+        "season": "Fall",
+        "usage": "Casual"
+      },
+      {
+        "rank": 8,
+        "id": 47623,
+        "gender": "Women",
+        "masterCategory": "Footwear",
+        "subCategory": "Shoes",
+        "articleType": "Heels",
+        "baseColour": "Black",
+        "season": "Fall",
+        "usage": "Casual"
+      },
+      {
+        "rank": 9,
+        "id": 54143,
+        "gender": "Women",
+        "masterCategory": "Footwear",
+        "subCategory": "Shoes",
+        "articleType": "Heels",
+        "baseColour": "Black",
+        "season": "Winter",
+        "usage": "Casual"
+      },
+      {
+        "rank": 10,
+        "id": 43949,
+        "gender": "Women",
+        "masterCategory": "Footwear",
+        "subCategory": "Shoes",
+        "articleType": "Heels",
+        "baseColour": "Black",
+        "season": "Winter",
+        "usage": "Casual"
+      }
+    ]
+  },
+  {
+    "index": 84,
+    "query": "dark blue jeans",
+    "word_count": 3,
+    "expected": {
+      "articleType": [
+        "jeans"
+      ],
+      "baseColour": [
+        "navy blue"
+      ]
+    },
+    "mismatches": {
+      "baseColour": {
+        "expected": [
+          "navy blue"
+        ],
+        "retrieved": [
+          "blue"
+        ]
+      }
+    },
+    "primary_cause": "Colour mismatch",
+    "retrieved": [
+      {
+        "rank": 1,
+        "id": 24607,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Bottomwear",
+        "articleType": "Jeans",
+        "baseColour": "Blue",
+        "season": "Fall",
+        "usage": "Casual"
+      },
+      {
+        "rank": 2,
+        "id": 13672,
+        "gender": "Unisex",
+        "masterCategory": "Apparel",
+        "subCategory": "Bottomwear",
+        "articleType": "Jeans",
+        "baseColour": "Blue",
+        "season": "Fall",
+        "usage": "Casual"
+      },
+      {
+        "rank": 3,
+        "id": 13671,
+        "gender": "Unisex",
+        "masterCategory": "Apparel",
+        "subCategory": "Bottomwear",
+        "articleType": "Jeans",
+        "baseColour": "Blue",
+        "season": "Fall",
+        "usage": "Casual"
+      },
+      {
+        "rank": 4,
+        "id": 12338,
+        "gender": "Women",
+        "masterCategory": "Apparel",
+        "subCategory": "Bottomwear",
+        "articleType": "Jeans",
+        "baseColour": "Blue",
+        "season": "Fall",
+        "usage": "Casual"
+      },
+      {
+        "rank": 5,
+        "id": 56798,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Bottomwear",
+        "articleType": "Jeans",
+        "baseColour": "Blue",
+        "season": "Summer",
+        "usage": "Casual"
+      },
+      {
+        "rank": 6,
+        "id": 42594,
+        "gender": "Boys",
+        "masterCategory": "Apparel",
+        "subCategory": "Bottomwear",
+        "articleType": "Jeans",
+        "baseColour": "Blue",
+        "season": "Summer",
+        "usage": "Casual"
+      },
+      {
+        "rank": 7,
+        "id": 18180,
+        "gender": "Boys",
+        "masterCategory": "Apparel",
+        "subCategory": "Bottomwear",
+        "articleType": "Jeans",
+        "baseColour": "Blue",
+        "season": "Fall",
+        "usage": "Casual"
+      },
+      {
+        "rank": 8,
+        "id": 48388,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Bottomwear",
+        "articleType": "Jeans",
+        "baseColour": "Blue",
+        "season": "Summer",
+        "usage": "Casual"
+      },
+      {
+        "rank": 9,
+        "id": 12828,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Bottomwear",
+        "articleType": "Jeans",
+        "baseColour": "Blue",
+        "season": "Fall",
+        "usage": "Casual"
+      },
+      {
+        "rank": 10,
+        "id": 22784,
+        "gender": "Men",
+        "masterCategory": "Apparel",
+        "subCategory": "Bottomwear",
+        "articleType": "Jeans",
+        "baseColour": "Blue",
+        "season": "Fall",
+        "usage": "Casual"
+      }
+    ]
+  }
+]

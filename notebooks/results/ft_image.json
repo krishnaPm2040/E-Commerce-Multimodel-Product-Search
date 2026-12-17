@@ -1,0 +1,13 @@
+{
+  "scores": {
+    "attribute": {
+      "Recall@5": 0.78,
+      "Recall@10": 0.84,
+      "MRR": 0.5238571428571429,
+      "nDCG@10": 0.2696871083544987,
+      "n_queries": 50
+    }
+  },
+  "setup": "fine-tuned CLIP",
+  "test_set": "image"
+}

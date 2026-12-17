@@ -24,3 +24,5 @@ __pycache__/
 check_day6.py
 
 day6/
+hf.py
+upload_model_to_hf.py
