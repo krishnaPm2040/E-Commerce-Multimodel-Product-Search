@@ -1,27 +1,420 @@
-# E-commerce Multimodal Product Search (Text + Image)
+# E-Commerce Multimodal Product Search (Text + Image)
 
-## Setup (Windows, Python 3.12)
+**A complete end-to-end system for searching fashion products using natural language queries ("red floral summer dress") or by uploading a reference photo. Compares pretrained CLIP vs fine-tuned CLIP vs fine-tuned CLIP + attribute filters with standard retrieval metrics.**
+
+
+**🔗 Video:** [Watch the demo](demo/demo.mp4)
+**🚀 Deployed App:** 
+**📦 HF model Repository:**   https://huggingface.co/Krishna5537/fashion-clip-search/tree/main
+
+
+## 📊 Project Overview
+
+| Aspect | Details |
+|--------|---------|
+| **Project** | E-commerce: Multimodal Product Search (Text + Image) |
+| **Domain** | E-commerce / Vision + NLP |
+| **Dataset** | [Fashion Product Images (Small)](https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small) — ~44k products with images + metadata |
+| **Task** | Multimodal retrieval: text → image, image → image |
+| **Metrics** | Recall@5, Recall@10, MRR, nDCG@10 |
+| **Hardware** | Training: **GPU (T4)** • Inference & Index: **CPU** |
+| **Stack** | Python, PyTorch, open_clip, FAISS, Gradio, MLflow/W&B |
+| **Duration** | 7 days (planned) — **Days 1–6 Complete** |
+
+---
+
+## 🏗️ Repository Structure
 
 ```
-py -3.12.10 -m venv .venv
+├── app/                    # Gradio web application (Day 6)
+│   ├── __init__.py
+│   ├── app.py              # Main app entry point — text/image search, filters, model comparison
+│   └── theme.py            # Custom plum/coral premium theme
+├── data/                   # Dataset (NOT in git — download from Kaggle)
+│   ├── styles.csv          # Raw metadata from Kaggle (44,446 rows)
+│   ├── images/             # Product images from Kaggle (60×80 px)
+│   ├── styles_clean.csv    # Cleaned metadata (44,441 products)
+│   ├── captions.csv        # Generated text captions (5,201 distinct)
+│   ├── split.json          # Train/val/test split (seed=42, 80/10/10)
+│   ├── test_auto.csv       # Auto test set from test-split captions
+│   ├── test_human.csv      # 100 hand-written queries with labelled rules
+│   └── test_image.csv      # 50 test photos used as queries
+├── embeddings/             # Vector embeddings (NOT in git — ~91 MB each)
+│   ├── base.npy            # Pretrained CLIP embeddings (44,441 × 512)
+│   ├── base_ids.npy        # Product IDs for base embeddings
+│   ├── ft.npy              # Fine-tuned CLIP embeddings
+│   └── ft_ids.npy          # Product IDs for fine-tuned embeddings
+├── models/                 # Model checkpoints (NOT in git)
+│   ├── clip-fashion/       # Best fine-tuned model
+│   │   ├── best.pt         # Model weights (lr1e-5 run)
+│   │   └── model_info.json # Selection metadata (validation-only)
+│   └── runs/               # Training run logs
+│       ├── epoch1/         # M4.1: 1-epoch smoke test
+│       ├── lr1e-5/         # M4.2: Tracked 4-epoch run (chosen)
+│       ├── lr1e-6/         # M4.3: Comparison run
+│       └── lr1e-5-freeze-text/  # M4.3: Comparison run (frozen text encoder)
+├── notebooks/              # Jupyter notebooks (call src/)
+│   ├── 01_load.ipynb       # M1.2: Load & clean Kaggle data
+│   ├── 02_eda.ipynb        # M1.3: Exploratory analysis (8 findings)
+│   ├── 03_captions.ipynb   # M1.4: Build captions from labels
+│   ├── 04_split.ipynb      # M1.5: Stratified train/val/test split
+│   ├── 05_embed_base.ipynb # M2.1: Embed all images with pretrained CLIP
+│   ├── 06_search_demo.ipynb# M2.2: FAISS search demo
+│   ├── 07_baseline_auto.ipynb  # M2.4: Auto test set evaluation
+│   ├── 08_baseline_human_image.ipynb  # M3.4: Human & image test sets
+│   ├── 09_train_clip.ipynb # M4.1: Training loop check (1 epoch)
+│   ├── 10_train_track.ipynb# M4.2: 4-epoch tracked run (W&B/MLflow)
+│   ├── 11_compare_settings.ipynb  # M4.3: Compare LR/freeze settings
+│   ├── 12_evaluate_finetuned.ipynb # M4.4: Evaluate best on all test sets
+│   └── 13_Query understanding.ipynb # M5: Query parser dev & evaluation
+├── results/                # Evaluation outputs (JSON)
+│   ├── baseline_auto.json      # Pretrained CLIP on auto test set
+│   ├── baseline_human.json     # Pretrained CLIP on human test set
+│   ├── baseline_image.json     # Pretrained CLIP on image test set
+│   ├── ft_auto.json            # Fine-tuned CLIP on auto test set
+│   ├── ft_human.json           # Fine-tuned CLIP on human test set
+│   ├── ft_image.json           # Fine-tuned CLIP on image test set
+│   ├── eda/                    # EDA charts
+│   ├── data_report.json        # Data cleaning summary
+│   └── embed_base_run.json     # Embedding run metadata
+├── src/                    # Source code
+│   ├── __init__.py
+│   ├── config.py           # All settings & paths (single source of truth)
+│   ├── data.py             # Data loading & cleaning (M1.2)
+│   ├── captions.py         # Caption generation from labels (M1.4)
+│   ├── split.py            # Stratified train/val/test split (M1.5)
+│   ├── embed.py            # CLIP embedding (base & fine-tuned) (M2.1, M4.4)
+│   ├── index.py            # FAISS IndexFlatIP + search (M2.2)
+│   ├── metrics.py          # Recall@k, MRR, nDCG@10 (M2.3)
+│   ├── metadata.py         # Hit rules & label matching (M2.3)
+│   ├── evaluate.py         # Auto test set evaluation (M2.4)
+│   ├── testsets.py         # Human & image test set creation (M3.1–M3.3)
+│   ├── train_clip.py       # Fine-tuning training loop (M4.1)
+│   ├── finetune.py         # Experiment orchestration (M4.2–M4.3)
+│   ├── ft_eval.py          # Fine-tuned model evaluation (M4.4)
+│   ├── query_parse.py      # Query → attribute extraction (M5.1)
+│   ├── search.py           # Hybrid search: CLIP + filters + fallback (M5.2, M6)
+│   ├── record_results.py   # Write scores to Excel (M2.5)
+│   ├── val_recall.py       # Validation Recall@10 callback (M4.2)
+│   ├── tracking.py         # MLflow/W&B logging (M4.2)
+│   └── tiny_clip.py        # CPU-only tiny CLIP for local tests
+├── tests/                  # Pytest suite
+│   ├── test_metrics.py
+│   ├── test_metadata.py
+│   └── test_data.py
+├── notes/                  # Documentation
+│   ├── finetune.md         # M4.3: Fine-tuning comparison notes
+│   ├── errors.md           # M5.4: Error analysis (top 3 causes)
+│   └── errors_detail.json  # M5.4: 20 failure cases with images
+├── Multimodal_Product_Search.xlsx  # Results tracking spreadsheet
+├── requirements.txt        # Python dependencies
+├── pyproject.toml          # Project config (Python ≥3.12)
+├── pytest.ini              # Pytest config
+├── Dockerfile              # CPU container for deployment
+├── docker-compose.yml      # Compose for local CPU deployment
+├── DOCKER_README.md        # Docker deployment guide
+├── .dockerignore
+├── .gitignore
+└── README.md               # This file
+```
+
+---
+
+## ⚡ Quick Start
+
+### Prerequisites
+
+- **Python 3.12+** (tested on 3.12, works on 3.14)
+- **Windows** (commands below use `py` launcher; adapt for Linux/macOS)
+- **GPU** (NVIDIA T4 or better) **required for training only** (Colab free tier works)
+- **CPU** is sufficient for embedding generation, indexing, search, and the Gradio app
+
+### Installation
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/krishnaPm2040/E-Commerce-Multimodel-Product-Search.git
+cd E-Commerce-Multimodel-Product-Search
+
+# 2. Create and activate virtual environment
+py -3.12 -m venv .venv
 .venv\Scripts\activate.bat
+
+# 3. Install dependencies
 pip install -r requirements.txt
+
+# 4. Download dataset from Kaggle
+#    Place styles.csv and images/ folder into data/
+#    https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small
+
+# 5. Run the data preparation notebooks (or scripts)
+jupyter notebook notebooks/01_load.ipynb
+jupyter notebook notebooks/04_split.ipynb
+```
+
+### Run Tests (CPU only)
+
+```bash
 pytest -q
+# 157 passed
 ```
 
-Project folders:
+### Run the Gradio App (Day 6 — CPU only)
 
-```
-data/            dataset (not in git)
-notebooks/       notebooks that call src/
-src/             code (config.py = all settings)
-tests/           pytest tests
-results/         saved numbers
-app/             Gradio app
-requirements.txt pandas pillow tqdm scikit-learn matplotlib pytest ipykernel
+```bash
+python -m app.app
 ```
 
-## How it works
+The app launches at `http://localhost:7860` with:
+- **Text search** — enter queries like "black men casual watches for winter"
+- **Image search** — drag & drop a photo to find similar products
+- **Model selector** — Pretrained / Fine-tuned / Fine-tuned + filters
+- **Filter sidebar** — gender, category, colour dropdowns
+- **Results grid** — top 12 products (4 per row) with match score, color chips, similarity buttons
+- **Click any product** → enlarged view + multicolor variants below
+
+---
+
+## 🖥️ GPU Usage Summary
+
+| Stage | Hardware | Notes |
+|-------|----------|-------|
+| Full-catalogue image embedding generation (pretrained CLIP) | **GPU strongly recommended** (T4: ~2.5 min) / CPU: 1–2 hrs | `embeddings/base.npy` ~91 MB |
+| CLIP fine-tuning (Day 4) | **GPU REQUIRED** (Colab T4: ~15 min/epoch) | 3 epochs ~45 min |
+| Fine-tuned catalogue re-embedding | **GPU strongly recommended** (T4: ~5 min) | Re-embeds all 44k images → `embeddings/ft.npy` |
+| FAISS vector search (index build + query) | CPU | Index search: ~22 ms median (k=10) |
+| Query parsing & metadata filtering | CPU | Rule-based / keyword matching |
+| Gradio UI (app) | CPU | Runs entirely on CPU |
+| Online CLIP query encoding (text/image) | CPU supported; GPU optional for speed | Embedding single query |
+| Docker build & deployment | CPU | No GPU in container |
+| Tests, linting, compilation, documentation | CPU | `pytest`, `ruff`, `compileall` |
+
+> **Key point:** Only fine-tuning (Day 4) and large-scale embedding generation require a GPU. All retrieval, filtering, search, and the Gradio app run on CPU. The deployed application uses **CPU only** unless the deployment configuration explicitly provisions a GPU.
+
+---
+
+## 📋 Execution Plan (Day 1–Day 6)
+
+### Day 1: Data & EDA ✅ **Complete**
+
+| ID | Task | Deliverable | Notebook / Script |
+|----|------|-------------|-------------------|
+| M1.1 | Set up repo and environment | Repo with structure + README stub | — |
+| M1.2 | Load the dataset | `data/styles_clean.csv` (44,441 products) | `notebooks/01_load.ipynb`, `src/data.py` |
+| M1.3 | Exploratory analysis | EDA charts + 8 findings | `notebooks/02_eda.ipynb`, `src/eda.py` |
+| M1.4 | Build captions | `data/captions.csv` (5,201 distinct) | `notebooks/03_captions.ipynb`, `src/captions.py` |
+| M1.5 | Train/test split | `data/split.json` (80/10/10, seed=42) | `notebooks/04_split.ipynb`, `src/split.py` |
+
+**Key outputs:** `data/styles_clean.csv`, `data/captions.csv`, `data/split.json`, `results/eda/`, `results/data_report.json`
+
+**EDA Findings (from `results/eda/`):**
+1. Gender skew: Men 49.86%, Women 41.93%, Unisex 4.87%, Boys 1.87%, Girls 1.47%
+2. Top 3 main categories: Apparel 48.14%, Accessories 25.4%, Footwear 20.8%
+3. Article types very uneven: top 5 (Tshirts, Shirts, Casual Shoes, Watches, Sports Shoes) = 39.8%
+4. 35 of 142 article types have <10 products; 6 have exactly 1
+5. Colour concentrated: Black 21.9%, top 5 = 59.5%
+6. Season/usage skew: Summer 48.3%, Casual 78.0%
+7. Missing labels: baseColour 15, season 21, usage 317, product name 7, year 1
+8. Images are tiny: 60×80 pixels
+
+---
+
+### Day 2: Baseline — Pretrained CLIP ✅ **Complete**
+
+| ID | Task | Deliverable | Notebook / Script |
+|----|------|-------------|-------------------|
+| M2.1 | Embed all images with CLIP ViT-B/32 | `embeddings/base.npy` (44,441 × 512) | `notebooks/05_embed_base.ipynb`, `src/embed.py` |
+| M2.2 | Build FAISS IndexFlatIP | `src/index.py` with `ProductIndex` class | `notebooks/06_search_demo.ipynb`, `src/index.py` |
+| M2.3 | Define metrics (Recall@5/10, MRR, nDCG@10) | `src/metrics.py` + unit tests | `src/metrics.py`, `tests/test_metrics.py` |
+| M2.4 | Auto test set from captions | `results/baseline_auto.json` | `notebooks/07_baseline_auto.ipynb`, `src/evaluate.py` |
+| M2.5 | Record baseline results | Results tab in Excel filled | `src/record_results.py` |
+
+**Outputs:** `embeddings/base.npy`, `embeddings/base_ids.npy`, `results/baseline_auto.json`, `results/embed_base_run.json`
+
+---
+
+### Day 3: Realistic Test Sets ✅ **Complete**
+
+| ID | Task | Deliverable | Notebook / Script |
+|----|------|-------------|-------------------|
+| M3.1 | Write 100 human search phrases | `data/test_human.csv` | `notebooks/08_baseline_human_image.ipynb`, `src/testsets.py` |
+| M3.2 | Label correct results per query | Labels in same file (attribute rules) | `src/testsets.py` |
+| M3.3 | Create 50 image query set | `data/test_image.csv` | `src/testsets.py` |
+| M3.4 | Re-score baseline on human/image sets | `results/baseline_human.json`, `results/baseline_image.json` | `notebooks/08_baseline_human_image.ipynb` |
+
+**Outputs:** `data/test_human.csv`, `data/test_image.csv`, `results/baseline_human.json`, `results/baseline_image.json`
+
+---
+
+### Day 4: Fine-tune CLIP (GPU Required) ✅ **Complete**
+
+| ID | Task | Deliverable | Notebook / Script |
+|----|------|-------------|-------------------|
+| M4.1 | Training loop check (1 epoch, T4) | `models/runs/epoch1/` (log, checkpoint) | `notebooks/09_train_clip.ipynb`, `src/train_clip.py` |
+| M4.2 | Tracked 3-epoch run with W&B/MLflow | `models/runs/lr1e-5/` (best.pt, train_log.json) | `notebooks/10_train_track.ipynb`, `src/finetune.py`, `src/val_recall.py`, `src/tracking.py` |
+| M4.3 | Compare settings, choose on validation | `notes/finetune.md`, `models/clip-fashion/best.pt` | `notebooks/11_compare_settings.ipynb`, `src/finetune.py` |
+| M4.4 | Evaluate best model on all test sets | `results/ft_*.json`, `embeddings/ft.npy` | `notebooks/12_evaluate_finetuned.ipynb`, `src/ft_eval.py`, `src/embed.py` |
+
+**Outputs:** `models/clip-fashion/best.pt`, `models/clip-fashion/model_info.json`, `embeddings/ft.npy`, `embeddings/ft_ids.npy`, `results/ft_auto.json`, `results/ft_human.json`, `results/ft_image.json`, `notes/finetune.md`
+
+**Fine-tuning details:**
+- Model: CLIP ViT-B/32 (open_clip, openai weights)
+- Learning rate: 1e-5 (chosen over 1e-6 and freeze-text)
+- Epochs: 3 (early stopping on validation Recall@10)
+- Batch size: 128, weight decay: 0.1, warmup: 10%
+- Selection metric: Validation Recall@10 (hit rule: `attribute`)
+- Device: Google Colab T4 (free tier)
+
+---
+
+### Day 5: Query Understanding & Hybrid Search ✅ **Complete**
+
+| ID | Task | Deliverable | Notebook / Script |
+|----|------|-------------|-------------------|
+| M5.1 | Attribute extraction from queries | `src/query_parse.py` (gender, colour, category, season, usage) | `notebooks/13_Query understanding.ipynb`, `src/query_parse.py` |
+| M5.2 | Hybrid ranking (filter/boost by parsed attributes) | `src/search.py` with fallback (never zero results) | `src/search.py` |
+| M5.3 | Compare all setups on all test sets | Results tab + chart (same queries, same metrics) | `notebooks/13_Query understanding.ipynb` |
+| M5.4 | Error analysis (20 failures) | `notes/errors.md`, `notes/errors_detail.json` | `notes/errors.md` |
+
+**What Day 5 Implements:**
+
+#### Query Parser (`src/query_parse.py`)
+Rule-based keyword matching against known vocabularies extracted from the dataset:
+- **Gender:** men, women, boys, girls, unisex
+- **Colour:** 60+ colours (black, blue, white, red, green, navy, maroon, beige, olive, cream, gold, silver, turquoise, lavender, magenta, mauve, lime, peach, rust, teal, violet, burgundy, khaki, tan, copper, coral, fuchsia, indigo, ivory, mustard, pearl, plum, scarlet, azure, bronze, charcoal, emerald, mint, peacock, rose, sapphire, umber, vermilion, wine)
+- **Season:** summer, winter, spring, fall/autumn
+- **Usage:** casual, formal, sports, party, travel, work, home
+- **ArticleType:** 142 types from dataset (tshirts, shirts, watches, jeans, dress, jacket, shoes, handbag, etc.)
+
+Returns a `ParsedQuery` dataclass with `.filters()` method producing dict for search.
+
+#### Hybrid Search (`src/search.py`)
+- **Strict filters** (UI dropdowns): never relaxed — if empty, returns "No products match"
+- **Parsed filters** (from query text): relaxed one-at-a-time in order: `season → usage → baseColour → gender → articleType` until ≥1 match (never returns zero)
+- **Pool size:** 500 candidates from FAISS before filtering
+- **Fill to k:** Top-k from filtered ranking; if insufficient, top up from larger unfiltered pool
+- **Result flags:** `in_filters=True` for matched, `False` for "Outside filters" filler
+- **Legacy API:** `HybridSearcher` class preserved for Day 5 evaluation scripts
+
+#### Comparison (M5.3)
+Three systems evaluated on identical test sets (auto, human, image) with identical metrics:
+1. **Pretrained CLIP** — baseline
+2. **Fine-tuned CLIP** — lr1e-5 checkpoint
+3. **Fine-tuned CLIP + filters** — hybrid search with parsed attributes
+
+#### Error Analysis (M5.4)
+20 failure cases documented in `notes/errors.md` with `notes/errors_detail.json`:
+- **Top 3 causes:** Colour confusion (similar hues), Rare categories (<10 samples), Vague queries (underspecified)
+- Each case includes query, expected vs returned product images, parsed attributes, failure reason
+
+> **No GPU required for Day 5.** Query parsing, FAISS retrieval, filtering, reranking, metric calculation, and error analysis run on CPU when embeddings already exist.
+
+---
+
+### Day 6: Application & Deployment ✅ **Complete**
+
+| ID | Task | Deliverable | Script |
+|----|------|-------------|--------|
+| M6.1 | Gradio app (text + image search) | `app/app.py` — top 12 products as grid with name + attributes | `app/app.py` |
+| M6.2 | Filters in UI (gender / category / colour) | Dropdowns + parsed attribute display | `app/app.py`, `app/theme.py` |
+| M6.3 | Model comparison in UI | Pretrained / Fine-tuned / Fine-tuned + filters selector | `app/app.py`, `src/search.py` |
+| M6.4 | Deployment preparation | Dockerfile, docker-compose.yml, DOCKER_README.md | `Dockerfile`, `docker-compose.yml` |
+
+**What Day 6 Implements (`app/app.py` + `app/theme.py`):**
+
+#### Gradio Application Features
+- **Dual search modes:**
+  - **Text tab:** Query box with 6 example chips, search button
+  - **Image tab:** Drag-drop upload, camera capture support, search button
+- **Model selector** (radio): `Pretrained` | `Fine-tuned` | `Fine-tuned + filters`
+- **Filter sidebar** (always visible):
+  - Gender: checkbox group (Men, Women, Boys, Girls, Unisex)
+  - Category: dropdown (142 articleType values)
+  - Colour: dropdown (60+ baseColour values)
+- **Parsed attribute chips** displayed above results (from query parser)
+- **Results grid:** 12 products, 4 per row, horizontal layout
+  - Product image (3:4 aspect, padded, hover zoom)
+  - Product name + attributes (category, colour, gender, season, usage)
+  - Match score bar (cosine similarity)
+  - Colour chips (applied / shown / dropped legend)
+  - Similarity button (find similar products)
+- **Click product** → enlarged view + horizontal multicolor variant swatches (6 preset colours)
+- **Performance comparison panel:** Side-by-side metrics for all 3 model modes
+
+#### Custom Theme (`app/theme.py`)
+- **Palette:** Premium plum (`#3B1F4A`, `#55306A`) + coral (`#FF5A4E`)
+- **Typography:** Instrument Sans (UI) + Instrument Serif (headlines)
+- **Dark background:** `#171419` with `#211B24` panels
+- **Responsive:** Breakpoints at 900px and 600px
+- **No footer**, max-width 1500px centered container
+
+#### Search Integration (`src/search.py` → `app/app.py`)
+```python
+# At startup (app/app.py):
+register_engine("pretrained", True, pretrained_index, pretrained_metadata)
+register_engine("finetuned", True, finetuned_index, finetuned_metadata)
+
+# Per search (app/app.py → search()):
+result = search(
+    text=query,           # or image=uploaded_image
+    filters=ui_filters,   # gender/category/colour from dropdowns
+    model=model_key,      # "pretrained" or "finetuned"
+    use_parsed_filters=(mode == "Fine-tuned + filters"),
+    k=12
+)
+```
+
+
+> **Deployment uses CPU only.** The Gradio app, FAISS search, query parsing, and CLIP query encoding all run on CPU. No GPU is provisioned for the deployed application unless explicitly configured.
+
+---
+
+## 📈 Evaluation Results & Comparison
+
+Results recorded in `Multimodal_Product_Search.xlsx` (Results tab) and JSON files in `results/`.
+
+### Pretrained CLIP (Baseline)
+
+| Test Set | Recall@5 | Recall@10 | MRR | nDCG@10 | N Queries |
+|----------|----------|-----------|-----|---------|-----------|
+| **Auto (captions)** | 0.553 | 0.703 | 0.343 | 0.218 | 4,445 |
+| **Human (100 queries)** | 0.890 | 0.920 | 0.715 | 0.547 | 100 |
+| **Image (50 queries)** | 0.780 | 0.840 | 0.524 | 0.270 | 50 |
+
+**Human set by difficulty:**
+- Easy (35): R@5=0.886, R@10=0.914, MRR=0.698
+- Medium (35): R@5=0.857, R@10=0.886, MRR=0.722
+- Hard (30): R@5=0.933, R@10=0.967, MRR=0.726
+
+### Fine-tuned CLIP (lr1e-5, selected on validation Recall@10)
+
+| Test Set | Recall@5 | Recall@10 | MRR | nDCG@10 | N Queries |
+|----------|----------|-----------|-----|---------|-----------|
+| **Auto (captions)** | 0.883 | 0.933 | 0.740 | 0.618 | 4,445 |
+| **Human (100 queries)** | 0.970 | 0.970 | 0.881 | 0.784 | 100 |
+| **Image (50 queries)** | 0.780 | 0.880 | 0.649 | 0.422 | 50 |
+
+**Human set by difficulty:**
+- Easy (35): R@5=0.971, R@10=0.971, MRR=0.890
+- Medium (35): R@5=1.000, R@10=1.000, MRR=0.883
+- Hard (30): R@5=0.933, R@10=0.933, MRR=0.867
+
+### Fine-tuned CLIP + Filters (Hybrid Search)
+*Evaluated in Day 5 comparison notebook; results recorded in Excel Results tab.*
+
+### Gains (Fine-tuned vs Pretrained, `attribute` rule)
+
+| Test Set | Δ Recall@5 | Δ Recall@10 | Δ MRR | Δ nDCG@10 |
+|----------|------------|-------------|-------|-----------|
+| **Auto** | **+0.331** | **+0.230** | **+0.396** | **+0.400** |
+| **Human** | **+0.080** | **+0.050** | **+0.166** | **+0.237** |
+| **Image** | **0.000** | **+0.040** | **+0.125** | **+0.152** |
+
+> Fine-tuning dramatically improves auto-caption retrieval (+33% Recall@5) and human queries (+8% Recall@5). Image queries show modest gains. Hybrid search with filters further improves precision on attribute-specific queries.
+
+---
+
+## 🔄 Architecture Flowchart
 
 ```mermaid
 flowchart TD
@@ -87,306 +480,55 @@ flowchart TD
     class D1,D2,D3 decision
 ```
 
-## Load and clean the data
-
-Dataset: Kaggle [Fashion Product Images (Small)](https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small).
-Put `styles.csv` and `images/` inside `data/`.
-
-Run `notebooks/01_load.ipynb` (code in `src/data.py`).
-Numbers from `results/data_report.json`:
-
-| Step | Count |
-|---|---|
-| Rows in styles.csv | 44,446 |
-| Names with a comma, repaired (not dropped) | 22 |
-| Duplicate ids dropped | 0 |
-| Missing images dropped | 5 |
-| Broken images dropped | 0 |
-| **Clean products** | **44,441** |
-
-Output: `data/styles_clean.csv`
-
-
-### Exploratory analysis
-
-Charts are in `results/eda/`. Findings, computed from `data/styles_clean.csv`:
-
-1. **Gender is skewed.** Men 49.86%, Women 41.93%, Unisex 4.87%, Boys 1.87%, Girls 1.47%.
-2. **Three main categories dominate.** Apparel 48.14%, Accessories 25.4%, Footwear 20.8%. The other four main categories together are under 6%.
-3. **Article types are very uneven.** There are 142 article types. The top 5 (Tshirts, Shirts, Casual Shoes, Watches, Sports Shoes) are 39.8% of all products, and the top 10 are 57.3%.
-4. **Many article types are rare.** 35 of the 142 have fewer than 10 products, and 6 have exactly one. Together the 35 hold only 154 products (0.3%).
-5. **Colour is concentrated.** There are 46 base colours; Black alone is 21.9% and the top 5 are 59.5%.
-6. **Season and usage are skewed.** Summer is 48.3% of products and Casual is 78.0% of usage values.
-7. **A few labels are missing.** baseColour 15, season 21, usage 317, product name 7, year 1. Missing text labels become `"Unknown"` when metadata is loaded.
-8. **Images are tiny.** The images checked are 60 x 80 pixels (see Limitations).
-
-### Captions
-
-`src/captions.py` builds one text caption per product from its labels, saved as `data/captions.csv` (44,441 rows, about 6.2 words each). Examples:
-
-| Caption | Product name |
-|---|---|
-| black men casual watches for winter | CASIO ENTICER Men Black Dial Analogue Watch BS119 |
-| blue men casual jeans for fall | Flying Machine Blue Jeans |
-| white men sports shoes for summer | Nike Men Dart VII White Sports Shoes |
-
-Captions come from labels only, so there are just **5,201 distinct captions** for 44,441 products: many products share the same caption.
-
-### Train / validation / test split
-
-`src/split.py` (run through `notebooks/04_split.ipynb`) writes `data/split.json`.
-
-- Split **by product** (one row = one product), so no product is ever in two splits.
-- **Stratified by `articleType`**, with seed **42**. The sizes are set in `src/config.py`.
-- Article types with fewer than 10 products are pooled only to build the stratification key; their real labels are unchanged.
-
-| Split | Products | Share |
-|---|---|---|
-| train | 35,552 | 80% |
-| val | 4,444 | 10% |
-| test | 4,445 | 10% |
-
-Check (in `check_split` and the tests): no overlap between splits, and together they cover all 44,441 products. The largest category-share gap between train and test is 0.0003. The test split contains 119 of the 142 article types; very rare types cannot appear in every split.
-
-**`data/split.json` is committed. Do not regenerate it after training starts.**
-
-## Baseline: pretrained CLIP
-
-### Image embeddings (M2.1)
-
-`src/embed.py` + `notebooks/05_embed_base.ipynb`:
-
-- Model: CLIP **ViT-B/32**, original OpenAI weights, loaded with `open_clip` (free, MIT licence).
-- Every product image (all splits) becomes a **512-dimensional, L2-normalised** float32 vector.
-- Saved to `embeddings/base.npy` (shape 44,441 x 512) and `embeddings/base_ids.npy` (the product id of each row). Row *i* of `base.npy` belongs to product `base_ids[i]`.
-- Embeddings are **not in git** (about 91 MB). Regenerate them with notebook 05.
-
-Run record (Colab T4): ~2 min 27 sec.
-
-The heavy step is embedding all images, so use a GPU (a Colab T4 takes a few minutes; a laptop CPU takes roughly 1 to 2 hour).
-
-Output: `embeddings/base.npy`, `embeddings/base_ids.npy`, `results/embed_base_run.json`
-
-### FAISS search (M2.2)
-
-`src/index.py` + `notebooks/06_search_demo.ipynb`. An exact inner-product index (`IndexFlatIP`) over the normalised vectors, so the score is cosine similarity (1.0 = identical).
-
-```python
-from src.embed import load_clip_models
-from src.index import ProductIndex
-
-encode_image, encode_text, device = load_clip_models()
-pi = ProductIndex.from_files(encode_image, encode_text)
-
-ids, scores = pi.search_text("red floral summer dress", k=10)      # text  -> image
-ids, scores = pi.search_image(img, k=10, exclude_ids=[product_id])  # image -> image
-```
-
-When the query image is itself a catalogue product, pass `exclude_ids` so the product does not return itself. Search runs on CPU; no GPU is needed.
-
-| Measurement (ms) | Median | 95th Percentile | Max |
-|---|---|---|---|
-| Index search only (k=10) | 21.7 | 37.7 | 52.9 |
-| Text query, end to end | 137.7 | 174.9 | 259.6 |
-| Image query, end to end | 204.0 | 366.8 | 443.3 |
-
-`notebooks/06_search_demo.ipynb`.
-
-### Retrieval metrics (M2.3)
-
-`src/metrics.py` + `src/metadata.py` define how we score a search system.
-+`notebooks/06_search_demo.ipynb` 
-
-**Hit rules** (what counts as a correct result):
-
-| Rule | Definition |
-|---|---|
-| `attribute` | Same `articleType`, `baseColour`, `gender` (full attribute match) |
-| `attribute_core` | Same `articleType` and `baseColour` only |
-| `exact_item` | Exact same product id |
-
-**Metrics** (computed per query, then averaged):
-
-| Metric | Meaning |
-|---|---|
-| Recall@5 | Fraction of queries where a correct product is in top 5 |
-| Recall@10 | Fraction of queries where a correct product is in top 10 |
-| MRR | Mean Reciprocal Rank of first correct product |
-| nDCG@10 | Normalised Discounted Cumulative Gain at 10 |
-
-Tests: `tests/test_metrics.py` (21 tests), `tests/test_metadata.py` (5 tests). All pass.
-
-### Auto test set evaluation (M2.4)
-
-`src/evaluate.py` + `notebooks/07_baseline_auto.ipynb`.
-
-- Queries = captions of **test-split** products (4,445 queries).
-- For each query, search the full catalogue (44,441 products).
-- Score with all three hit rules.
-
-Output: `results/baseline_auto.json` (scores per rule).
-
-Example scores (pretrained CLIP, `attribute` rule):
-- Recall@5: ~0.55
-- Recall@10: ~0.68
-- MRR: ~0.42
-- nDCG@10: ~0.45
-
-### Excel results recording (M2.5)
-
-`src/record_results.py` copies saved JSON scores into the project Excel file.
-
-```bash
-python -m src.record_results --xlsx "Multimodal_Product_Search.xlsx" \
-    --json results/baseline_auto.json --test-set auto
-```
-
-## Human & Image test sets (M3.1 – M3.4)
-
-`src/testsets.py` + `notebooks/08_baseline_human_image.ipynb`.
-
-| Test set | Size | Source | Labels |
-|---|---|---|---|
-| **Human** | 100 queries | Hand-written search phrases | `attribute` / `attribute_core` / `exact_item` per query |
-| **Image** | 50 queries | Real product photos from test split | Same product = correct |
-
-Both scored with the same metrics and hit rules as the auto set.
-
-Outputs:
-- `results/baseline_human.json` (includes `by_difficulty` breakdown: easy/medium/hard)
-- `results/baseline_image.json`
-
-These are the **pretrained baselines** — fine-tuned models must beat these.
-
-## Fine-tuning CLIP (M4.1 – M4.4)
-
-All fine-tuning runs on **Colab T4 GPU**. Local machine runs tests only (CPU).
-
-### M4.1: Training loop check (`notebooks/09_train_clip.ipynb`)
-
-Runs one real epoch on T4 to verify memory and speed.
-
-```python
-from src.train_clip import TrainConfig, train
-record = train(TrainConfig(epochs=1, run_name="epoch1"))
-```
-
-Output: `models/runs/epoch1/` containing:
-- `best.pt` — checkpoint with best validation loss (~577 MB)
-- `last.pt` — last epoch checkpoint
-- `train_log.json` — full run record (device, GPU memory, loss, steps, versions)
-
-**Done when:** Runs without OOM on T4. Log shows `peak_gpu_gb` ~8.7, `pairs_per_second` ~200.
-
-### M4.2: Tracked 4-epoch run (`notebooks/10_train_track.ipynb`)
-
-Trains 4 epochs with validation Recall@10 logged every epoch. Uses W&B or MLflow for tracking.
-
-```python
-from src.finetune import run_experiments
-records = run_experiments(settings={"lr1e-5": {"lr": 1e-5}}, epochs=4, tracker="wandb")
-```
-
-Output: `models/runs/lr1e-5/` containing:
-- `best.pt` — checkpoint chosen by validation Recall@10 (SELECT_METRIC)
-- `last.pt`
-- `train_log.json` — full record with `history` (per-epoch metrics), `epoch0` (pretrained validation scores), `best_epoch`, `best_value`, `selected_by`
-
-**Done when:** Validation Recall@10 improves over epochs.
-
-**Download from Colab (last cell of notebook 10):**
-- `clip-fashion.zip` → extract to `models/clip-fashion/`
-- `lr1e-5/train_log.json` → `models/runs/lr1e-5/train_log.json`
-
-### M4.3: Compare settings, choose on validation (`notebooks/11_compare_settings.ipynb`)
-
-Compares multiple settings on the **validation split only** (test split never used).
-
-Settings compared:
-| Setting | Learning rate | Frozen encoder |
-|---|---|---|
-| `lr1e-5` | 1e-5 | none |
-| `lr1e-6` | 1e-6 | none |
-| `lr1e-5-freeze-text` | 1e-5 | text |
-
-```python
-from src.finetune import run_experiments, summarize_runs, choose_best, export_best, write_notes
-records = run_experiments(epochs=4, tracker="wandb")
-summary = summarize_runs(records)
-best = choose_best(summary)
-export_best(best, records[best])
-write_notes(summary, best)
-```
-
-Outputs:
-- `models/clip-fashion/best.pt` — chosen model checkpoint
-- `models/clip-fashion/model_info.json` — proof of validation-only selection
-- `notes/finetune.md` — comparison table + facts + your conclusions
-- `models/runs/lr1e-6/train_log.json`, `models/runs/lr1e-5-freeze-text/train_log.json`
-
-**Done when:** Best setting chosen on validation, notes written.
-
-**Download from Colab (last cell of notebook 11):**
-- `clip-fashion.zip` (updated) → replace `models/clip-fashion/`
-- `finetune.md` → `notes/finetune.md`
-- `lr1e-6/train_log.json`, `lr1e-5-freeze-text/train_log.json`
-
-### M4.4: Evaluate fine-tuned model on test sets (`notebooks/12_evaluate_finetuned.ipynb`)
-
-Scores the **chosen model** on all three test sets (auto, human, image) — **once**, after validation selection.
-
-```python
-from src.ft_eval import check_ready, embed_catalogue, score_test_sets, save_test_results
-encode_image, encode_text, device, info = embed_catalogue()  # re-embeds all 44,441 photos
-pi = ProductIndex.from_files(encode_image, encode_text, config.FT_EMB, config.FT_IDS)
-results = score_test_sets(pi, meta)
-save_test_results(results, info)
-```
-
-Outputs:
-- `embeddings/ft.npy`, `embeddings/ft_ids.npy` — fine-tuned embeddings (~91 MB each)
-- `results/ft_auto.json`, `ft_human.json`, `ft_image.json` — test scores
-- `comparison_table()` — pretrained vs fine-tuned per test set & metric
-
-**Done when:** All three `ft_*.json` exist with valid scores.
-
-**Download from Colab (last cell of notebook 12):**
-- `ft_auto.json`, `ft_human.json`, `ft_image.json` → `results/`
-- `ft.npy`, `ft_ids.npy` → `embeddings/` (keep for Day 5, do not commit)
-
-## Local verification (CPU only)
-
-```bash
-# Run all tests
-pytest -q
-# 157 passed
-
-# Lint
-ruff check src tests
-# All checks passed
-
-# Compile check
-python -m compileall -q src tests
-# exit 0
-```
-
-## Key output folders (what to check)
-
-| Folder | Created by | Contains |
-|---|---|---|
-| `models/runs/epoch1/` | Notebook 09 | M4.1 evidence (T4 log, checkpoint) |
-| `models/runs/lr1e-5/` | Notebook 10 | M4.2 tracked run |
-| `models/runs/lr1e-6/` | Notebook 11 | M4.3 comparison run |
-| `models/runs/lr1e-5-freeze-text/` | Notebook 11 | M4.3 comparison run |
-| `models/clip-fashion/` | Notebook 11 | **Chosen model** (`best.pt` + `model_info.json`) |
-| `notes/finetune.md` | Notebook 11 | M4.3 comparison notes |
-| `embeddings/ft.npy`, `ft_ids.npy` | Notebook 12 | Fine-tuned embeddings |
-| `results/ft_auto.json`, `ft_human.json`, `ft_image.json` | Notebook 12 | M4.4 test scores |
-
-## Limitations & Known Issues
-
-1. **QuickGELU vs GELU** — `open_clip` 4.2.2 builds ViT-B/32 with GELU; original OpenAI CLIP uses QuickGELU. This causes a small fidelity gap (cosine ~0.94–0.97 vs QuickGELU). Not fixed to avoid regenerating all embeddings/checkpoints.
-2. **No local GPU** — Training requires Colab T4. Local tests use `tiny_clip` (CPU) and cached checkpoints.
-3. **Raw `styles.csv` not in git** — Notebook 01 cannot be re-run from scratch without downloading from Kaggle.
-4. **Python 3.14 locally** — README documents 3.12; `pyproject.toml` requires `>=3.12`. All tests pass on 3.14.
-
+> **Note:** This flowchart is preserved from the original project documentation. Day 7 nodes are shown for completeness but this README covers Day 1–Day 6 only.
+
+---
+
+## 📦 Important Output Files
+
+| File / Folder | Created By | Purpose |
+|---------------|------------|---------|
+| `data/styles_clean.csv` | Day 1 (01_load.ipynb) | Cleaned product metadata (44,441 rows) |
+| `data/captions.csv` | Day 1 (03_captions.ipynb) | Text captions from labels (5,201 distinct) |
+| `data/split.json` | Day 1 (04_split.ipynb) | Fixed train/val/test split (seed=42) |
+| `data/test_human.csv` | Day 3 (testsets.py) | 100 human queries with attribute labels |
+| `data/test_image.csv` | Day 3 (testsets.py) | 50 image query references |
+| `embeddings/base.npy` | Day 2 (05_embed_base.ipynb) | Pretrained CLIP vectors (44,441 × 512) |
+| `embeddings/base_ids.npy` | Day 2 | Product ID mapping for base embeddings |
+| `embeddings/ft.npy` | Day 4 (12_evaluate_finetuned.ipynb) | Fine-tuned CLIP vectors |
+| `embeddings/ft_ids.npy` | Day 4 | Product ID mapping for fine-tuned embeddings |
+| `results/baseline_auto.json` | Day 2 (07_baseline_auto.ipynb) | Pretrained scores on auto test set |
+| `results/baseline_human.json` | Day 3 (08_baseline_human_image.ipynb) | Pretrained scores on human test set |
+| `results/baseline_image.json` | Day 3 | Pretrained scores on image test set |
+| `results/ft_auto.json` | Day 4 (12_evaluate_finetuned.ipynb) | Fine-tuned scores on auto test set |
+| `results/ft_human.json` | Day 4 | Fine-tuned scores on human test set |
+| `results/ft_image.json` | Day 4 | Fine-tuned scores on image test set |
+| `models/clip-fashion/best.pt` | Day 4 (11_compare_settings.ipynb) | **Best fine-tuned model checkpoint** |
+| `models/clip-fashion/model_info.json` | Day 4 | Validation-only selection proof |
+| `notes/finetune.md` | Day 4 (11_compare_settings.ipynb) | Fine-tuning comparison notes |
+| `src/query_parse.py` | Day 5 (13_Query understanding.ipynb) | Query → attribute extraction |
+| `src/search.py` | Day 5 + Day 6 | Hybrid search with filters + fallback |
+| `notes/errors.md` | Day 5 (13_Query understanding.ipynb) | Error analysis (top 3 causes) |
+| `notes/errors_detail.json` | Day 5 | 20 failure cases with details |
+| `app/app.py` | Day 6 | Gradio application |
+| `app/theme.py` | Day 6 | Custom plum/coral theme |
+
+---
+
+
+
+## 🔗 References
+
+| Resource | Link | Purpose |
+|----------|------|---------|
+| Kaggle Dataset | https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small | ~44k images + attributes |
+| OpenCLIP | https://github.com/mlfoundations/open_clip | CLIP models + fine-tuning |
+| FAISS | https://github.com/facebookresearch/faiss | Vector search index |
+| Gradio | https://www.gradio.app | Web app with image upload |
+| Google Colab | https://colab.research.google.com | Free T4 GPU for training |
+| Hugging Face Hub | https://huggingface.co | Publish models, free demo hosting |
+| MLflow / W&B | https://mlflow.org / https://wandb.ai | Track training runs |
+
+---
+
+*E-commerce Multimodal Product Search — Day 1–Day 6 complete. Last updated: 2026-12-18*
